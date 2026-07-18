@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de BAN HWID — Staff</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="badge">🛡️ Documentação Interna</div>
+      <h1>Sistema de <span class="gradient-text">BAN HWID</span></h1>
+      <p class="hero-sub">Guia completo para o Staff entender como funciona o sistema de ban por hardware, Discord e IP.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PAINEL BAN vs LOG -->
+    <section class="split-panel">
+      <div class="split-side split-ban">
+        <div class="split-icon">🚫</div>
+        <div class="split-label">SÃO BAN</div>
+        <div class="split-items">
+          <div class="split-item">
+            <span class="tag tag-red">HWID 2</span>
+            <span>Ban por PC / IP — <strong>sem recorrência</strong></span>
+          </div>
+          <div class="split-item">
+            <span class="tag tag-orange">HWID 3</span>
+            <span>Ban por Discord vinculado a conta banida</span>
+          </div>
+          <div class="split-item">
+            <span class="tag tag-orange">HWID 4</span>
+            <span>Ban por Discord com múltiplas contas banidas</span>
+          </div>
+        </div>
+        <div class="split-footer">O jogador é <strong>bloqueado e kickado</strong> automaticamente.</div>
+      </div>
+      <div class="split-divider">
+        <div class="split-vs">VS</div>
+      </div>
+      <div class="split-side split-log">
+        <div class="split-icon">📋</div>
+        <div class="split-label">SÃO APENAS LOG</div>
+        <div class="split-items">
+          <div class="split-item">
+            <span class="tag tag-blue">HWID 1</span>
+            <span>Registra token da máquina vinculado à conta</span>
+          </div>
+          <div class="split-item">
+            <span class="tag tag-green">HWID 5</span>
+            <span>Registra conta Rockstar nova na primeira entrada</span>
+          </div>
+        </div>
+        <div class="split-footer">Nenhuma punição. <strong>Não bane ninguém.</strong></div>
+      </div>
+    </section>
+
+    <!-- O QUE É HWID -->
+    <section class="info-block">
+      <div class="section-label">Conceito Base</div>
+      <h2>O que é <span class="highlight">HWID</span>?</h2>
+      <p>
+        <strong>HWID</strong> significa <strong>Hardware ID</strong> — uma identificação única gerada pelo FiveM com base no
+        <strong>hardware físico do computador</strong> do jogador (placa-mãe, processador, etc.).
+      </p>
+      <div class="callout callout-blue">
+        <span class="callout-icon">💡</span>
+        <span>Mesmo que o jogador crie uma conta nova na Rockstar, o HWID da máquina continua o mesmo. <strong>O ban segue o PC, não a conta.</strong></span>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="info-block">
+      <div class="section-label">Funcionamento</div>
+      <h2>Como o sistema funciona?</h2>
+      <p>Quando um jogador tenta entrar no servidor, o sistema faz <strong>várias verificações em sequência</strong>. Se cair em qualquer uma delas, ele é <strong>bloqueado automaticamente</strong> e a nova conta recebe ban.</p>
+
+      <div class="flow-chain">
+        <div class="flow-step">
+          <div class="flow-dot blue"></div>
+          <span>Jogador tenta conectar</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-dot orange"></div>
+          <span>Verificação de tokens / IP / Discord</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-dot red"></div>
+          <span>Ban automático se detectado</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OS 5 TIPOS -->
+    <section class="info-block">
+      <div class="section-label">Tipos de HWID</div>
+      <h2>Os <span class="highlight">5 tipos</span> de HWID</h2>
+
+      <!-- HWID 1 -->
+      <div class="hwid-card hwid-blue">
+        <div class="hwid-banner log-banner">
+          <span>📋</span> <strong>APENAS LOG</strong> — Não é ban. Nenhuma punição é aplicada.
+        </div>
+        <div class="hwid-header">
+          <div class="hwid-badge blue">HWID 1</div>
+          <h3>Registro de Identificação</h3>
+          <div class="hwid-status status-log">📋 Log apenas</div>
+        </div>
+        <div class="hwid-body">
+          <div class="hwid-section">
+            <strong>O que é:</strong>
+            <p>Quando o jogador entra, o servidor registra os tokens do PC dele vinculados à conta. Serve para o servidor "lembrar" que aquele PC já usou aquela conta.</p>
+          </div>
+          <div class="hwid-section">
+            <strong>Para o staff:</strong>
+            <p>Isso é só um <strong>registro/log</strong>. Não é um ban. Se a conta for banida depois, os tokens ficam marcados como banidos para uso futuro.</p>
+          </div>
+          <div class="webhook-tag">
+            <span class="webhook-icon">🔔</span>
+            <code>[HWID 1 - Identificação de ban por token]</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- HWID 2 -->
+      <div class="hwid-card hwid-red">
+        <div class="hwid-banner ban-banner">
+          <span>🚫</span> <strong>ISSO É UM BAN</strong> — O jogador é bloqueado imediatamente. Sem recorrência possível.
+        </div>
+        <div class="hwid-header">
+          <div class="hwid-badge red">HWID 2</div>
+          <h3>Ban sem Recorrência</h3>
+          <div class="hwid-status status-ban">🚫 Ban definitivo</div>
+        </div>
+        <div class="hwid-body">
+          <div class="hwid-section">
+            <strong>O que é:</strong>
+            <p>O token do PC já está marcado como banido, <strong>ou</strong> o IP está na lista de IPs banidos.</p>
+          </div>
+          <div class="hwid-section">
+            <strong>Para o staff:</strong>
+            <p>Acontece quando alguém banido <strong>tenta entrar com outra conta Rockstar</strong>. O sistema reconhece o PC e bana automaticamente. <strong>Não tem como recorrer.</strong></p>
+          </div>
+          <div class="callout callout-red">
+            <span class="callout-icon">🚫</span>
+            <span>O jogador recebe: <em>"Você está banido. Entre no nosso discord para recorrer."</em></span>
+          </div>
+          <div class="webhook-tags">
+            <div class="webhook-tag">
+              <span class="webhook-icon">🔔</span>
+              <code>[HWID 2 - Token banido / Troca de Rockstar detectada]</code>
+            </div>
+            <div class="webhook-tag">
+              <span class="webhook-icon">🔔</span>
+              <code>[HWID 2 - Ban por IP]</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HWID 3 -->
+      <div class="hwid-card hwid-orange">
+        <div class="hwid-banner ban-banner-orange">
+          <span>⚠️</span> <strong>ISSO É UM BAN</strong> — Jogador kickado na hora. Pode recorrer via ticket.
+        </div>
+        <div class="hwid-header">
+          <div class="hwid-badge orange">HWID 3</div>
+          <h3>Ban por Discord já Banido</h3>
+          <div class="hwid-status status-ban-appeal">⚠️ Ban — ticket</div>
+        </div>
+        <div class="hwid-body">
+          <div class="hwid-section">
+            <strong>O que é:</strong>
+            <p>O Discord que o jogador está usando já foi vinculado a <strong>uma conta que está banida</strong> no servidor.</p>
+          </div>
+          <div class="hwid-section">
+            <strong>Para o staff:</strong>
+            <p>Alguém foi banido e tentou entrar com conta Rockstar nova, mas <strong>esqueceu de trocar o Discord</strong>. O sistema identifica e bana automaticamente.</p>
+          </div>
+          <div class="callout callout-orange">
+            <span class="callout-icon">⚡</span>
+            <span>O jogador é <strong>removido do servidor na hora.</strong></span>
+          </div>
+          <div class="webhook-tag">
+            <span class="webhook-icon">🔔</span>
+            <code>[HWID 3 - Discord já banido]</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- HWID 4 -->
+      <div class="hwid-card hwid-orange">
+        <div class="hwid-banner ban-banner-orange">
+          <span>⚠️</span> <strong>ISSO É UM BAN</strong> — Jogador kickado na hora. Reincidente com múltiplas contas.
+        </div>
+        <div class="hwid-header">
+          <div class="hwid-badge orange">HWID 4</div>
+          <h3>Ban por Discord Banido (Múltiplas Contas)</h3>
+          <div class="hwid-status status-ban-appeal">⚠️ Ban — ticket</div>
+        </div>
+        <div class="hwid-body">
+          <div class="hwid-section">
+            <strong>O que é:</strong>
+            <p>O Discord está vinculado a <strong>mais de uma conta banida</strong> no servidor.</p>
+          </div>
+          <div class="hwid-section">
+            <strong>Para o staff:</strong>
+            <p>Indica que o jogador já tentou burlar o ban <strong>várias vezes</strong> com contas diferentes usando o mesmo Discord. O sistema detecta múltiplas contas banidas.</p>
+          </div>
+          <div class="callout callout-orange">
+            <span class="callout-icon">⚡</span>
+            <span>O jogador é <strong>removido do servidor na hora.</strong></span>
+          </div>
+          <div class="webhook-tag">
+            <span class="webhook-icon">🔔</span>
+            <code>[HWID 4 - Discord banido também (múltiplas contas)]</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- HWID 5 -->
+      <div class="hwid-card hwid-green">
+        <div class="hwid-banner log-banner-green">
+          <span>📋</span> <strong>APENAS LOG</strong> — Não é ban. Só registra a primeira entrada da conta.
+        </div>
+        <div class="hwid-header">
+          <div class="hwid-badge green">HWID 5</div>
+          <h3>Registro de Conta Rockstar Nova</h3>
+          <div class="hwid-status status-log">📋 Log apenas</div>
+        </div>
+        <div class="hwid-body">
+          <div class="hwid-section">
+            <strong>O que é:</strong>
+            <p>O jogador entrou pela <strong>primeira vez</strong> no servidor — conta nova, nunca foi vista antes.</p>
+          </div>
+          <div class="hwid-section">
+            <strong>Para o staff:</strong>
+            <p>Isso é só um <strong>log de entrada de conta nova</strong>. Não é ban, não é punição. Serve para registrar que aquela Rockstar é nova.</p>
+          </div>
+          <div class="callout callout-green">
+            <span class="callout-icon">🔒</span>
+            <span><strong>Este log nunca pode ser removido do sistema.</strong></span>
+          </div>
+          <div class="webhook-tag">
+            <span class="webhook-icon">🔔</span>
+            <code>[HWID 5 - Conta Rockstar nova registrada]</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA RESUMO -->
+    <section class="info-block">
+      <div class="section-label">Resumo</div>
+      <h2>Tabela de referência rápida</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>O que faz</th>
+              <th>É ban?</th>
+              <th>Pode recorrer?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-blue">HWID 1</span></td>
+              <td>Log de identificação</td>
+              <td><span class="pill pill-no">❌ Não</span></td>
+              <td><span class="pill pill-neutral">—</span></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-red">HWID 2</span></td>
+              <td>Ban por PC / IP</td>
+              <td><span class="pill pill-yes">✅ Sim</span></td>
+              <td><span class="pill pill-no">❌ Não</span></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-orange">HWID 3</span></td>
+              <td>Ban por Discord</td>
+              <td><span class="pill pill-yes">✅ Sim</span></td>
+              <td><span class="pill pill-ticket">🎫 Via ticket</span></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-orange">HWID 4</span></td>
+              <td>Ban por Discord (múltiplos)</td>
+              <td><span class="pill pill-yes">✅ Sim</span></td>
+              <td><span class="pill pill-ticket">🎫 Via ticket</span></td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-green">HWID 5</span></td>
+              <td>Log de conta nova</td>
+              <td><span class="pill pill-no">❌ Não</span></td>
+              <td><span class="pill pill-neutral">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROCEDIMENTO STAFF -->
+    <section class="info-block">
+      <div class="section-label">Procedimento</div>
+      <h2>O que fazer ao abrir um ticket de ban?</h2>
+      <p>Quando um jogador abre ticket dizendo que foi banido sem motivo, siga os passos:</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Pegue o Account ID</strong>
+            <p>A mensagem de ban que o jogador recebeu na tela de kick contém o Account ID dele.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Verifique no webhook do Discord</strong>
+            <p>Procure qual tipo de HWID foi disparado para aquela conta.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Consulte a tabela acima</strong>
+            <p>Use o tipo de HWID para entender o motivo e saber se o ban tem recorrência.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="warnings">
+        <div class="callout callout-red">
+          <span class="callout-icon">⚠️</span>
+          <span><strong>HWID 2 não tem recorrência</strong> — ban de hardware é definitivo. Só o dono/head admin pode remover manualmente se for provado engano.</span>
+        </div>
+        <div class="callout callout-green">
+          <span class="callout-icon">🔒</span>
+          <span><strong> HWID 5</strong> do sistema — é apenas um registro e não prejudica ninguém.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUE TROCAR A CONTA NÃO ADIANTA -->
+    <section class="info-block">
+      <div class="section-label">Explicação técnica</div>
+      <h2>Por que trocar a conta Rockstar não adianta?</h2>
+      <p>
+        O FiveM gera tokens baseados no <strong>hardware físico do PC</strong>. Quando uma conta é banida, o sistema marca todos os tokens daquele PC como banidos.
+        Na próxima conexão, mesmo com outra Rockstar, os tokens do mesmo PC são reconhecidos e o ban é aplicado automaticamente na nova conta.
+      </p>
+      <div class="callout callout-blue">
+        <span class="callout-icon">🖥️</span>
+        <span><strong>Em resumo:</strong> o ban está no computador, não na conta.</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🛡️ Documentação interna — Staff Use Only</p>
+  </footer>
+
+</body>
+</html>
